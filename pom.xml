@@ -5,11 +5,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ru.rbsoft</groupId>
-    <artifactId>skkm-connector</artifactId>
+    <artifactId>RBSoftSkkm</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <name>SkkmConnector Java</name>
-    <description>Порт библиотеки SkkmConnector (C#) на Java: обертка над REST API Сервера ККМ 4.0</description>
+    <name>RBSoftSkkm</name>
+    <description>Обёртка над REST API Сервера ККМ 4.0</description>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>

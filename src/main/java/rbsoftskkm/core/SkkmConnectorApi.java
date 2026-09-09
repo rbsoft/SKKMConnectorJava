@@ -392,7 +392,7 @@ public abstract class SkkmConnectorApi extends SkkmConnectorRequests {
     /**
      * Получение фискального признака (ФП) по номеру фискального документа (ФД)
      */
-    public void GetFiscalSignByDocNumber() {
+    public void GetFiscalSign() {
         get("check/fiscalSign?docNumber=" + this.CheckNumber + "&" + deviceQuery());
         JsonNode last = this.LastResult;
         if (this.Ok && last != null && last.isTextual()) {
