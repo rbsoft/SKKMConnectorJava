@@ -1,16 +1,28 @@
 package rbsoftskkm.dto.enums;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-
 /**
  * Признак способа оплаты безналичными:
+ * <p>
  * FullPrepayment - Предоплата 100%
+ * </p>
+ * <p>
  * PartialPrepayment - Предоплата
+ * </p>
+ * <p>
  * Advance - Аванс
+ * </p>
+ * <p>
  * FullPayment - Полный расчёт
+ * </p>
+ * <p>
  * PartialPaymentAndCredit - Частичный расчёт и кредит
+ * </p>
+ * <p>
  * CreditTransfer - Передача в кредит
+ * </p>
+ * <p>
  * CreditPayment - Оплата кредита
+ * </p>
  */
 public enum ElectronicPaymentMethod {
 
@@ -35,11 +47,22 @@ public enum ElectronicPaymentMethod {
     /** Оплата кредита. */
     CreditPayment(6);
 
-    /** Числовое значение реквизита, как в API сервера ККМ. */
-    @JsonValue
-    public final int value;
+    private final int value;
 
     ElectronicPaymentMethod(int value) {
         this.value = value;
+    }
+
+    /** Числовое значение элемента. */
+    public int getValue() {
+        return value;
+    }
+
+    /** Элемент по числовому значению. Нет такого значения — null. */
+    public static ElectronicPaymentMethod fromValue(int value) {
+        for (ElectronicPaymentMethod item : values())
+            if (item.value == value)
+                return item;
+        return null;
     }
 }

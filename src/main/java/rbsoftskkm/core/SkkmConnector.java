@@ -1,55 +1,66 @@
 package rbsoftskkm.core;
 
-import rbsoftskkm.data.KkmTransport;
+import java.util.concurrent.CompletableFuture;
 
-/**
- * Хранит HTTP-транспорт и освобождает соединение.
- * В C# это поля и методы файла SkkmConnector.cs, в TS — класс ServerKkmBase
- * в SkkmConnector.ts. В Java базовый класс должен стоять в начале цепочки
- * наследования, поэтому лежит здесь же, рядом с публичным классом.
- */
 abstract class SkkmConnectorBase {
-
-    final KkmTransport http = new KkmTransport();
-
-    final Object callLock = new Object();
-
-    KkmTransport.Call currentCall;
-
-    private boolean disposed;
-
-    /** Отменяет текущий HTTP-запрос к серверу ККМ. */
-    public void Cancel() {
-        synchronized (callLock) {
-            if (currentCall != null) {
-                currentCall.cancel();
-            }
-        }
-    }
+    final Object _callLock = new Object();
+    CompletableFuture<?> _callCts;
+    boolean _disposed;
 
     /**
-     * Освобождает HTTP-соединение с сервером ККМ. После этого экземпляр использовать нельзя —
-     * создайте новый, если снова нужен доступ к кассе.
+     * Адрес сервера ККМ в виде хост:порт (например, "localhost:4398").
+     * Порт можно опустить — тогда используется 4398. Можно менять между запросами.
      */
-    public void Dispose() {
-        if (disposed) {
-            return;
-        }
-        disposed = true;
-        Cancel();
-        http.close();
+    public String Address = "localhost:4398";
+
+    /** Токен авторизации (заголовок api_key). Можно менять между запросами. */
+    public String Token = "";
+
+    /** Идентификатор терминала. */
+    public String TerminalId = "";
+
+    /** Имя устройства. */
+    public String DeviceName = "";
+
+    /** Имя пула устройств. */
+    public String Pool = "";
+
+    /** Имя (ФИО) кассира. Сохраняется между запросами: Clear и NewCheck его не сбрасывают. */
+    public String CashierName = "";
+
+    /** ИНН кассира (при наличии). Сохраняется между запросами: Clear и NewCheck его не сбрасывают. */
+    public String CashierVatin = "";
+
+    SkkmConnectorBase() {
     }
 }
 
 /**
  * Коннектор Сервера ККМ. Один экземпляр — одна сессия.
- * Порт SkkmConnector.cs: в C# класс собран из семи partial-файлов,
- * в Java те же семь файлов образуют цепочку наследования
- * SkkmConnectorBase → State → Connection → CheckInput → Internals → Requests → Api.
  */
 public final class SkkmConnector extends SkkmConnectorApi implements AutoCloseable {
+    /** Создаёт коннектор. */
+    public SkkmConnector() {
+    }
 
-    /** Синоним {@link #Dispose()} для try-with-resources. */
+    /** Отменяет текущий HTTP-запрос к серверу ККМ. */
+    public void Cancel() {
+        synchronized (_callLock) {
+            if (_callCts != null)
+                _callCts.cancel(true);
+        }
+    }
+
+    /** Освобождает HTTP-соединение с сервером ККМ. После этого экземпляр использовать нельзя. */
+    public void Dispose() {
+        if (_disposed)
+            return;
+        _disposed = true;
+        Cancel();
+        _http.close();
+    }
+
+    /** То же, что {@link #Dispose()}: для try-with-resources. */
     @Override
     public void close() {
         Dispose();

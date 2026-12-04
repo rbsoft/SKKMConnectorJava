@@ -1,33 +1,79 @@
 package rbsoftskkm.dto.enums;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-
 /**
  * Мера количества предмета расчёта (таблица 114 ФФД):
+ * <p>
  * Piece - Штука или единица (поштучная реализация)
+ * </p>
+ * <p>
  * Gram - Грамм
+ * </p>
+ * <p>
  * Kilogram - Килограмм
+ * </p>
+ * <p>
  * Tonne - Тонна
+ * </p>
+ * <p>
  * Centimeter - Сантиметр
+ * </p>
+ * <p>
  * Decimeter - Дециметр
+ * </p>
+ * <p>
  * Meter - Метр
+ * </p>
+ * <p>
  * SquareCentimeter - Квадратный сантиметр
+ * </p>
+ * <p>
  * SquareDecimeter - Квадратный дециметр
+ * </p>
+ * <p>
  * SquareMeter - Квадратный метр
+ * </p>
+ * <p>
  * Milliliter - Миллилитр
+ * </p>
+ * <p>
  * Liter - Литр
+ * </p>
+ * <p>
  * CubicMeter - Кубический метр
+ * </p>
+ * <p>
  * KilowattHour - Киловатт-час
+ * </p>
+ * <p>
  * Gigacalorie - Гигакалория
+ * </p>
+ * <p>
  * Day - Сутки
+ * </p>
+ * <p>
  * Hour - Час
+ * </p>
+ * <p>
  * Minute - Минута
+ * </p>
+ * <p>
  * Second - Секунда
+ * </p>
+ * <p>
  * Kilobyte - Килобайт
+ * </p>
+ * <p>
  * Megabyte - Мегабайт
+ * </p>
+ * <p>
  * Gigabyte - Гигабайт
+ * </p>
+ * <p>
  * Terabyte - Терабайт
+ * </p>
+ * <p>
  * Other - Иная единица измерения
+ * </p>
  */
 public enum MeasureOfQuantity {
 
@@ -103,11 +149,22 @@ public enum MeasureOfQuantity {
     /** Иная единица измерения. */
     Other(255);
 
-    /** Числовое значение реквизита, как в API сервера ККМ. */
-    @JsonValue
-    public final int value;
+    private final int value;
 
     MeasureOfQuantity(int value) {
         this.value = value;
+    }
+
+    /** Числовое значение элемента. */
+    public int getValue() {
+        return value;
+    }
+
+    /** Элемент по числовому значению. Нет такого значения — null. */
+    public static MeasureOfQuantity fromValue(int value) {
+        for (MeasureOfQuantity item : values())
+            if (item.value == value)
+                return item;
+        return null;
     }
 }

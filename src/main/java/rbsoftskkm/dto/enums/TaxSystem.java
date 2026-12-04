@@ -1,41 +1,62 @@
 package rbsoftskkm.dto.enums;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-
 /**
  * Система налогообложения:
+ * <p>
  * ОСН - Общий
+ * </p>
+ * <p>
  * УСН - Упрощенная Доход
+ * </p>
+ * <p>
  * УСНД_Р - Упрощенная Доход минус Расход
+ * </p>
+ * <p>
  * ЕНВД - Единый налог на вмененный доход
+ * </p>
+ * <p>
  * ЕСН - Единый сельскохозяйственный налог
+ * </p>
+ * <p>
  * ПСН - Патентная система налогообложения
+ * </p>
  */
 public enum TaxSystem {
 
     /** Общий */
-    ОСН(0),
+    Osn(0),
 
     /** Упрощенная Доход */
-    УСН(1),
+    Usn(1),
 
     /** Упрощенная Доход минус Расход */
-    УСНД_Р(2),
+    UsnDr(2),
 
     /** Единый налог на вмененный доход */
-    ЕНВД(3),
+    Envd(3),
 
     /** Единый сельскохозяйственный налог */
-    ЕСН(4),
+    Esn(4),
 
     /** Патентная система налогообложения */
-    ПСН(5);
+    Psn(5);
 
-    /** Числовое значение реквизита, как в API сервера ККМ. */
-    @JsonValue
-    public final int value;
+    private final int value;
 
     TaxSystem(int value) {
         this.value = value;
+    }
+
+    /** Числовое значение элемента. */
+    public int getValue() {
+        return value;
+    }
+
+    /** Элемент по числовому значению. Нет такого значения — null. */
+    public static TaxSystem fromValue(int value) {
+        for (TaxSystem item : values())
+            if (item.value == value)
+                return item;
+        return null;
     }
 }

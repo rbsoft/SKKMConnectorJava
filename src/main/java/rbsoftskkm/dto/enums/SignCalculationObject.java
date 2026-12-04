@@ -1,41 +1,103 @@
 package rbsoftskkm.dto.enums;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-
 /**
  * Признак предмета расчёта (тег 1212 ФФД):
+ * <p>
  * NotApplicable - Не применяется
+ * </p>
+ * <p>
  * Goods - Товар (за исключением подакцизного)
+ * </p>
+ * <p>
  * ExcisableGoods - Подакцизный товар
+ * </p>
+ * <p>
  * Work - Работа
+ * </p>
+ * <p>
  * Service - Услуга
+ * </p>
+ * <p>
  * GamblingStake - Ставка (азартные игры)
+ * </p>
+ * <p>
  * GamblingPrize - Выигрыш (азартные игры)
+ * </p>
+ * <p>
  * LotteryTicket - Лотерейный билет или ставка
+ * </p>
+ * <p>
  * LotteryPrize - Выигрыш в лотерее
+ * </p>
+ * <p>
  * IntellectualProperty - Право на использование РИД или средств индивидуализации
+ * </p>
+ * <p>
  * Advance - Аванс, задаток, предоплата и аналогичные предметы расчёта
+ * </p>
+ * <p>
  * AgentFee - Агентское вознаграждение
+ * </p>
+ * <p>
  * Payout - Выплата (взнос, пени, штраф, вознаграждение, бонус и т.п.)
+ * </p>
+ * <p>
  * Other - Иной предмет расчёта
+ * </p>
+ * <p>
  * PropertyRight - Имущественное право
+ * </p>
+ * <p>
  * NonOperatingIncome - Внереализационный доход
+ * </p>
+ * <p>
  * OtherPayments - Иные платежи и взносы
+ * </p>
+ * <p>
  * TradeFee - Торговый сбор
+ * </p>
+ * <p>
  * TouristTax - Туристический налог
+ * </p>
+ * <p>
  * Deposit - Залог
+ * </p>
+ * <p>
  * Expense - Расход
+ * </p>
+ * <p>
  * PensionContributionIp - Взносы на ОПС ИП
+ * </p>
+ * <p>
  * PensionContribution - Взносы на ОПС
+ * </p>
+ * <p>
  * MedicalContributionIp - Взносы на ОМС ИП
+ * </p>
+ * <p>
  * MedicalContribution - Взносы на ОМС
+ * </p>
+ * <p>
  * SocialContribution - Взносы на ОСС
+ * </p>
+ * <p>
  * CasinoPayment - Платёж казино
+ * </p>
+ * <p>
  * CashWithdrawalByAgent - Выдача денежных средств банковским платёжным агентом
- * АТНМ - Подакцизный товар с маркировкой без кода (АТНМ)
- * АТМ - Подакцизный товар с маркировкой с кодом (АТМ)
- * ТНМ - Товар с маркировкой без кода, не подакцизный (ТНМ)
- * ТМ - Товар с маркировкой с кодом, не подакцизный (ТМ)
+ * </p>
+ * <p>
+ * ExcisableMarkedWithoutCode - Подакцизный товар с маркировкой без кода (АТНМ)
+ * </p>
+ * <p>
+ * ExcisableMarkedWithCode - Подакцизный товар с маркировкой с кодом (АТМ)
+ * </p>
+ * <p>
+ * MarkedWithoutCode - Товар с маркировкой без кода, не подакцизный (ТНМ)
+ * </p>
+ * <p>
+ * MarkedWithCode - Товар с маркировкой с кодом, не подакцизный (ТМ)
+ * </p>
  */
 public enum SignCalculationObject {
 
@@ -124,22 +186,33 @@ public enum SignCalculationObject {
     CashWithdrawalByAgent(27),
 
     /** Подакцизный товар с маркировкой без кода (АТНМ). */
-    АТНМ(30),
+    ExcisableMarkedWithoutCode(30),
 
     /** Подакцизный товар с маркировкой с кодом (АТМ). */
-    АТМ(31),
+    ExcisableMarkedWithCode(31),
 
     /** Товар с маркировкой без кода, не подакцизный (ТНМ). */
-    ТНМ(32),
+    MarkedWithoutCode(32),
 
     /** Товар с маркировкой с кодом, не подакцизный (ТМ). */
-    ТМ(33);
+    MarkedWithCode(33);
 
-    /** Числовое значение реквизита, как в API сервера ККМ. */
-    @JsonValue
-    public final int value;
+    private final int value;
 
     SignCalculationObject(int value) {
         this.value = value;
+    }
+
+    /** Числовое значение элемента. */
+    public int getValue() {
+        return value;
+    }
+
+    /** Элемент по числовому значению. Нет такого значения — null. */
+    public static SignCalculationObject fromValue(int value) {
+        for (SignCalculationObject item : values())
+            if (item.value == value)
+                return item;
+        return null;
     }
 }

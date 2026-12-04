@@ -1,12 +1,16 @@
 package rbsoftskkm.dto.enums;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-
 /**
  * Выравнивание изображения при печати или загрузке в ККТ:
+ * <p>
  * Left - По левому краю
+ * </p>
+ * <p>
  * Center - По центру
+ * </p>
+ * <p>
  * Right - По правому краю
+ * </p>
  */
 public enum PictureAlignment {
 
@@ -19,11 +23,22 @@ public enum PictureAlignment {
     /** По правому краю. */
     Right(3);
 
-    /** Числовое значение реквизита, как в API сервера ККМ. */
-    @JsonValue
-    public final int value;
+    private final int value;
 
     PictureAlignment(int value) {
         this.value = value;
+    }
+
+    /** Числовое значение элемента. */
+    public int getValue() {
+        return value;
+    }
+
+    /** Элемент по числовому значению. Нет такого значения — null. */
+    public static PictureAlignment fromValue(int value) {
+        for (PictureAlignment item : values())
+            if (item.value == value)
+                return item;
+        return null;
     }
 }

@@ -1,35 +1,27 @@
 package rbsoftskkm.dto.results;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
 /** Лицензия ККТ */
 public class KktLicense {
     /** Номер лицензии. */
-    @JsonProperty("Number")
     public int Number;
 
     /** Наименование лицензии. */
-    @JsonProperty("Name")
     public String Name;
 
     /** Действует с. */
-    @JsonProperty("ValidFrom")
-    public LocalDateTime ValidFrom;
+    public LocalDateTime ValidFrom = LocalDateTime.of(1, 1, 1, 0, 0);
 
     /** Действует до. */
-    @JsonProperty("ValidUntil")
-    public LocalDateTime ValidUntil;
+    public LocalDateTime ValidUntil = LocalDateTime.of(1, 1, 1, 0, 0);
 
     /** Версия узла */
-    @JsonProperty("UnitVersion")
     public String UnitVersion;
 
     /** Описание лицензии. */
-    @JsonProperty("Description")
     public String Description;
 
     /** Признак активной лицензии. */
-    @JsonProperty("IsActive")
     public boolean IsActive;
 }

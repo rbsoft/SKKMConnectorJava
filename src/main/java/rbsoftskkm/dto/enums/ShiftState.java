@@ -1,12 +1,16 @@
 package rbsoftskkm.dto.enums;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-
 /**
  * Состояние кассовой смены:
+ * <p>
  * Closed - Смена закрыта
+ * </p>
+ * <p>
  * Opened - Смена открыта
+ * </p>
+ * <p>
  * Expired - Смена истекла (открыта более 24 часов)
+ * </p>
  */
 public enum ShiftState {
 
@@ -19,11 +23,22 @@ public enum ShiftState {
     /** Смена истекла (открыта более 24 часов) */
     Expired(3);
 
-    /** Числовое значение реквизита, как в API сервера ККМ. */
-    @JsonValue
-    public final int value;
+    private final int value;
 
     ShiftState(int value) {
         this.value = value;
+    }
+
+    /** Числовое значение элемента. */
+    public int getValue() {
+        return value;
+    }
+
+    /** Элемент по числовому значению. Нет такого значения — null. */
+    public static ShiftState fromValue(int value) {
+        for (ShiftState item : values())
+            if (item.value == value)
+                return item;
+        return null;
     }
 }

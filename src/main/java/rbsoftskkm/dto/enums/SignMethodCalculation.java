@@ -1,17 +1,31 @@
 package rbsoftskkm.dto.enums;
 
-import com.fasterxml.jackson.annotation.JsonValue;
-
 /**
  * Признак способа расчёта (тег 1214 ФФД):
+ * <p>
  * NotApplicable - Не применяется
+ * </p>
+ * <p>
  * FullPrepayment - Предоплата полная
+ * </p>
+ * <p>
  * PartialPrepayment - Предоплата частичная
+ * </p>
+ * <p>
  * Advance - Аванс
+ * </p>
+ * <p>
  * FullPayment - Полная оплата
+ * </p>
+ * <p>
  * PartialPaymentAndCredit - Частичная оплата и кредит
+ * </p>
+ * <p>
  * CreditTransfer - Передача в кредит
+ * </p>
+ * <p>
  * CreditPayment - Оплата кредита
+ * </p>
  */
 public enum SignMethodCalculation {
 
@@ -39,11 +53,22 @@ public enum SignMethodCalculation {
     /** Оплата кредита. */
     CreditPayment(7);
 
-    /** Числовое значение реквизита, как в API сервера ККМ. */
-    @JsonValue
-    public final int value;
+    private final int value;
 
     SignMethodCalculation(int value) {
         this.value = value;
+    }
+
+    /** Числовое значение элемента. */
+    public int getValue() {
+        return value;
+    }
+
+    /** Элемент по числовому значению. Нет такого значения — null. */
+    public static SignMethodCalculation fromValue(int value) {
+        for (SignMethodCalculation item : values())
+            if (item.value == value)
+                return item;
+        return null;
     }
 }
