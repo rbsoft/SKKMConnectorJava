@@ -54,8 +54,8 @@ if (!connector.PrintCheck().join())
 
 ```java
 import java.math.BigDecimal;
-import rbsoftskkm.core.SkkmConnector;
-import rbsoftskkm.dto.enums.*;
+import Core.SkkmConnector;
+import Dto.Enums.*;
 
 var connector = new SkkmConnector();
 connector.Address = "localhost";
@@ -72,8 +72,8 @@ else
 
 ```java
 import java.math.BigDecimal;
-import rbsoftskkm.core.SkkmConnector;
-import rbsoftskkm.dto.enums.*;
+import Core.SkkmConnector;
+import Dto.Enums.*;
 
 var connector = new SkkmConnector();
 connector.Address = "localhost";
@@ -91,8 +91,8 @@ else
 
 ```java
 import java.math.BigDecimal;
-import rbsoftskkm.core.SkkmConnector;
-import rbsoftskkm.dto.enums.*;
+import Core.SkkmConnector;
+import Dto.Enums.*;
 
 var connector = new SkkmConnector();
 connector.Address = "localhost";
@@ -121,53 +121,49 @@ else
 
 ## Установка
 
-Пакеты: `rbsoftskkm.core` (класс `SkkmConnector`), `rbsoftskkm.dto.enums`, `rbsoftskkm.dto.positions`, `rbsoftskkm.dto.results`.
+Пакеты: `Core` (класс `SkkmConnector`), `Dto.Enums`, `Dto.Positions`, `Dto.Results`.
 
-Структура:
+В демо-приложении всегда лежит последняя версия коннектора. Сборка и подключение пакета ниже — для тех, кто внёс свою доработку в коннектор и подключает её к своему проекту.
 
-```
-src/main/java/rbsoftskkm/
-├── core/            – SkkmConnector и его части: Api, Input, Output, Request, Response, Transport
-└── dto/
-    ├── enums/       – перечисления
-    ├── positions/   – Position, PositionTable
-    └── results/     – CodeMarkInfo, Counter, DeviceListResponse, KktLicense, ReportFieldDescriptions, ReportValue
-```
+Подключайте локальный `.jar` из папки `jar/` или ссылку на проект.
 
-
-### Собрать jar
+### Собрать пакет
 
 Из корня репозитория:
-
-```powershell
-mvn package
-```
-
-В `target/` появится `RBSoftSkkm-<версия>.jar`. Версию задает `version` в `pom.xml`. Тесты – `mvn test`.
-
-### Подключить к своему проекту
-
-Установить в локальный репозиторий Maven:
 
 ```powershell
 mvn install
 ```
 
-и добавить зависимость:
+В `jar/` появится файл вида `SkkmConnector-1.34.42.jar`, а сам пакет попадёт в локальный репозиторий Maven (`~/.m2`). Версию задаёт `version` в `SkkmConnector/pom.xml`.
+
+### Подключить пакет
+
+После `mvn install` в `pom.xml` вашего приложения достаточно:
 
 ```xml
 <dependency>
     <groupId>ru.rbsoft</groupId>
-    <artifactId>RBSoftSkkm</artifactId>
+    <artifactId>SkkmConnector</artifactId>
     <version>1.34.42</version>
 </dependency>
 ```
 
-Либо подключить собранный jar напрямую (в IntelliJ IDEA: File -> Project Structure -> Libraries).
+Либо подключить jar из `jar/` напрямую (в IntelliJ IDEA: File -> Project Structure -> Libraries).
+
+### Ссылка на проект
+
+Когда коннектор лежит рядом и пакет собирать не нужно, добавьте модуль в корневой `pom.xml` своего проекта:
+
+```xml
+<modules>
+    <module>../SKKMConnectorJava/SkkmConnector</module>
+</modules>
+```
 
 ## Лицензия
 
-Распространяется свободно по лицензии **MIT** — см. [LICENSE.md](LICENSE.md).
+Распространяется свободно по лицензии **MIT** — см. [LICENSE](LICENSE).
 
 **Разработчик:** Жамбалов Батор / RBSoft · [rbsoft.ru](https://rbsoft.ru) ·
 [online@rbsoft.ru](mailto:online@rbsoft.ru)

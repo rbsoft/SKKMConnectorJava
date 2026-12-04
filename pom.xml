@@ -5,48 +5,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ru.rbsoft</groupId>
-    <artifactId>RBSoftSkkm</artifactId>
+    <artifactId>SkkmConnector-parent</artifactId>
     <version>1.34.42</version>
-    <packaging>jar</packaging>
-    <name>RBSoftSkkm</name>
-    <description>Обёртка над REST API Сервера ККМ 4.0</description>
+    <packaging>pom</packaging>
+    <name>SkkmConnector</name>
 
-    <licenses>
-        <license>
-            <name>MIT License</name>
-        </license>
-    </licenses>
-
-    <developers>
-        <developer>
-            <name>Жамбалов Батор</name>
-            <email>online@rbsoft.ru</email>
-            <organization>RBSoft</organization>
-            <organizationUrl>https://rbsoft.ru</organizationUrl>
-        </developer>
-    </developers>
-
-    <properties>
-        <maven.compiler.release>21</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
-
-    <dependencies>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>5.11.4</version>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
-            </plugin>
-        </plugins>
-    </build>
+    <modules>
+        <module>SkkmConnector</module>
+    </modules>
 </project>
